@@ -173,24 +173,29 @@ export function SubscriptionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="subscription-modal-title"
     >
-      <div className="bg-white w-full max-w-3xl sm:rounded-2xl shadow-2xl border border-[#E2E5EC] overflow-hidden my-auto max-h-screen sm:max-h-[92vh] flex flex-col">
+      <div className="bg-white w-full max-w-3xl rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#E2E5EC] overflow-hidden sm:my-auto max-h-[94dvh] sm:max-h-[92vh] flex flex-col">
+        {/* Mobile bottom-sheet grab handle */}
+        <div className="sm:hidden bg-[#11131A] pt-2.5 flex justify-center shrink-0">
+          <div className="w-10 h-1 rounded-full bg-white/25" />
+        </div>
+
         {/* Top Modal Header */}
-        <div className="px-6 py-4 bg-[#11131A] text-white flex items-center justify-between gap-4 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#11131A] text-white flex items-center justify-between gap-4 shrink-0">
           <div>
-            <h2 id="subscription-modal-title" className="font-display text-lg font-bold tracking-tight">
+            <h2 id="subscription-modal-title" className="font-display text-base sm:text-lg font-bold tracking-tight">
               {s.headerLabel}
             </h2>
-            <p className="text-xs text-slate-300">{s.noPortalNote}</p>
+            <p className="text-[11px] sm:text-xs text-slate-300">{s.noPortalNote}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label={s.closeBtn}
           >
             <X className="w-5 h-5" />
@@ -198,34 +203,34 @@ export function SubscriptionModal({
         </div>
 
         {/* Selected Offer Persistent Summary Strip */}
-        <div className="px-6 py-3.5 bg-[#F8F9FB] border-b border-[#E2E5EC] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs shrink-0">
+        <div className="px-4 sm:px-6 py-3 bg-[#F8F9FB] border-b border-[#E2E5EC] grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs shrink-0">
           <div>
-            <div className="text-[#555C6E]">{s.summaryOffer}</div>
+            <div className="text-[11px] text-[#555C6E]">{s.summaryOffer}</div>
             <div className="font-semibold text-[#11131A] truncate">
               {offer.lenderName} · {offer.offerName}
             </div>
           </div>
           <div>
-            <div className="text-[#555C6E]">{s.summaryAmount}</div>
+            <div className="text-[11px] text-[#555C6E]">{s.summaryAmount}</div>
             <div className="font-semibold text-[#11131A] tabular-nums">
               {formatMoney(amount, market)} · {duration} {t.simulator.monthsUnit.slice(0, 3)}.
             </div>
           </div>
           <div>
-            <div className="text-[#555C6E]">{s.summaryMonthly}</div>
+            <div className="text-[11px] text-[#555C6E]">{s.summaryMonthly}</div>
             <div className="font-bold text-[#11131A] tabular-nums">
               {formatMoney(Math.round(offer.monthlyPayment), market)}
             </div>
           </div>
           <div>
-            <div className="text-[#555C6E]">{s.summaryApr}</div>
+            <div className="text-[11px] text-[#555C6E]">{s.summaryApr}</div>
             <div className="font-mono font-bold text-[#5B45FF] tabular-nums">{offer.apr.toFixed(2)}%</div>
           </div>
         </div>
 
         {/* Step Indicator (Steps 1-3) */}
         {step < 4 && (
-          <div className="px-6 py-3 border-b border-[#E2E5EC] flex items-center justify-between gap-2 text-xs font-semibold shrink-0 bg-white">
+          <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#E2E5EC] grid grid-cols-3 gap-2 text-[11px] sm:text-xs font-semibold shrink-0 bg-white">
             {[
               { num: 1, label: s.step1Title },
               { num: 2, label: s.step2Title },
@@ -693,17 +698,17 @@ export function SubscriptionModal({
         </div>
 
         {/* Modal Footer Navigation */}
-        <div className="px-6 py-4 bg-[#F8F9FB] border-t border-[#E2E5EC] flex items-center justify-between gap-4 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#F8F9FB] border-t border-[#E2E5EC] flex items-center justify-between gap-3 shrink-0">
           {step === 1 && (
             <>
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#555C6E]">
+              <div className="inline-flex items-center gap-1.5 text-xs text-[#555C6E] shrink-0">
                 <ShieldCheck className="w-4 h-4 text-[#0E8A5D]" />
                 <span>TLS 1.3</span>
               </div>
               <button
                 type="button"
                 onClick={handleNextStep1}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#5B45FF] hover:bg-[#4934E6] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#5B45FF] hover:bg-[#4934E6] text-white text-sm font-semibold rounded-xl sm:rounded-lg transition-colors cursor-pointer"
               >
                 <span>{s.nextBtn}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -716,7 +721,7 @@ export function SubscriptionModal({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#555C6E] hover:text-[#11131A] cursor-pointer"
+                className="min-h-[46px] inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#555C6E] hover:text-[#11131A] rounded-xl hover:bg-[#EAECEF] cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>{s.prevBtn}</span>
@@ -724,7 +729,7 @@ export function SubscriptionModal({
               <button
                 type="button"
                 onClick={handleNextStep2}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#5B45FF] hover:bg-[#4934E6] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#5B45FF] hover:bg-[#4934E6] text-white text-sm font-semibold rounded-xl sm:rounded-lg transition-colors cursor-pointer"
               >
                 <span>{s.nextBtn}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -737,7 +742,7 @@ export function SubscriptionModal({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#555C6E] hover:text-[#11131A] cursor-pointer"
+                className="min-h-[46px] inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#555C6E] hover:text-[#11131A] rounded-xl hover:bg-[#EAECEF] cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>{s.prevBtn}</span>
@@ -745,7 +750,7 @@ export function SubscriptionModal({
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0E8A5D] hover:bg-[#0B734D] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#0E8A5D] hover:bg-[#0B734D] text-white text-sm font-semibold rounded-xl sm:rounded-lg transition-colors cursor-pointer"
               >
                 <span>{s.submitBtn}</span>
                 <CheckCircle2 className="w-4 h-4" />
@@ -758,7 +763,7 @@ export function SubscriptionModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 bg-[#11131A] hover:bg-[#252A38] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 bg-[#11131A] hover:bg-[#252A38] text-white text-sm font-semibold rounded-xl sm:rounded-lg transition-colors cursor-pointer"
               >
                 {s.newSimulationBtn}
               </button>

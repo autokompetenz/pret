@@ -34,28 +34,31 @@ export function ProjectsDetailPage({
   const activeSpec = detailT.items.find((item) => item.project === selectedTab) ?? detailT.items[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-10">
-      <div className="max-w-3xl space-y-3">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14 space-y-8 sm:space-y-10">
+      <div className="max-w-3xl space-y-2.5 sm:space-y-3">
         <p className="text-sm font-semibold text-[#5B45FF]">{detailT.eyebrow}</p>
         <h1
-          className="font-display text-3xl sm:text-4xl font-extrabold text-[#11131A] tracking-tight"
+          className="font-display text-2xl sm:text-4xl font-extrabold text-[#11131A] tracking-tight"
           style={{ textWrap: 'balance' }}
         >
           {detailT.title}
         </h1>
-        <p className="text-base text-[#555C6E] leading-relaxed">{detailT.subtitle}</p>
+        <p className="text-sm sm:text-base text-[#555C6E] leading-relaxed">{detailT.subtitle}</p>
       </div>
 
       {/* Interactive Project Category Tabs */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 bg-[#EAECEF] rounded-xl">
-        {detailT.items.map((item) => {
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 p-1.5 bg-[#EAECEF] rounded-xl">
+        {detailT.items.map((item, idx) => {
           const isActive = item.project === selectedTab;
+          const isLastOdd = idx === detailT.items.length - 1;
           return (
             <button
               key={item.project}
               type="button"
               onClick={() => setSelectedTab(item.project)}
-              className={`flex-1 min-w-[120px] px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+              className={`${
+                isLastOdd ? 'col-span-2 sm:col-span-1' : ''
+              } sm:flex-1 sm:min-w-[120px] min-h-[42px] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 isActive ? 'bg-white text-[#5B45FF] shadow-xs' : 'text-[#555C6E] hover:text-[#11131A]'
               }`}
             >
@@ -81,33 +84,33 @@ export function ProjectsDetailPage({
           )}
         </div>
 
-        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <div className="text-xs font-semibold text-[#5B45FF]">{t.projects[activeSpec.project]}</div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#11131A] tracking-tight">
+            <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#11131A] tracking-tight">
               {activeSpec.headline}
             </h2>
             <p className="text-sm sm:text-base text-[#555C6E] leading-relaxed">{activeSpec.summary}</p>
 
             {/* Key Specs Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
+              <div className="p-3.5 sm:p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
                 <div className="text-xs text-[#555C6E]">{detailT.amountLabel}</div>
                 <div className="font-display text-base font-bold text-[#11131A] mt-0.5 tabular-nums">
                   {activeSpec.amountRange}
                 </div>
               </div>
-              <div className="p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
+              <div className="p-3.5 sm:p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
                 <div className="text-xs text-[#555C6E]">{detailT.durationLabel}</div>
                 <div className="font-display text-base font-bold text-[#11131A] mt-0.5 tabular-nums">
                   {activeSpec.durationRange}
                 </div>
               </div>
-              <div className="p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
+              <div className="p-3.5 sm:p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
                 <div className="text-xs text-[#555C6E]">{detailT.advantageLabel}</div>
                 <div className="text-sm font-bold text-[#0E8A5D] mt-0.5">{activeSpec.rateAdvantage}</div>
               </div>
-              <div className="p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
+              <div className="p-3.5 sm:p-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl">
                 <div className="text-xs text-[#555C6E]">{detailT.legalLabel}</div>
                 <div className="text-xs font-medium text-[#11131A] mt-0.5 leading-snug">
                   {activeSpec.taxOrLegalNote}
@@ -116,7 +119,7 @@ export function ProjectsDetailPage({
             </div>
 
             {/* Use Cases & Documents */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 pt-2">
               <div>
                 <h3 className="text-xs font-semibold text-[#555C6E] mb-2">{detailT.useCasesLabel}</h3>
                 <ul className="space-y-1.5 text-sm text-[#11131A]">
@@ -138,11 +141,11 @@ export function ProjectsDetailPage({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E2E5EC]">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-4 border-t border-[#E2E5EC]">
             <button
               type="button"
               onClick={() => onSubscribeProject(activeSpec.project)}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#5B45FF] hover:bg-[#4934E6] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#5B45FF] hover:bg-[#4934E6] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
             >
               <span>{detailT.subscribeThisBtn}</span>
               <ArrowRight className="w-4 h-4" />
@@ -153,7 +156,7 @@ export function ProjectsDetailPage({
                 onSelectProjectForSim(activeSpec.project);
                 onNavigate('simulator');
               }}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#F1F3F7] hover:bg-[#E2E5EC] text-[#11131A] text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#F1F3F7] hover:bg-[#E2E5EC] text-[#11131A] text-sm font-semibold rounded-xl transition-colors cursor-pointer"
             >
               <span>{detailT.simulateThisBtn}</span>
             </button>

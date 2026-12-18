@@ -69,33 +69,35 @@ export function SimulatorDetailPage({
   const durationPercent = ((duration - market.minDuration) / (market.maxDuration - market.minDuration)) * 100;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14 space-y-8 sm:space-y-10">
       {/* Page Header */}
-      <div className="max-w-3xl space-y-3">
+      <div className="max-w-3xl space-y-2.5 sm:space-y-3">
         <p className="text-sm font-semibold text-[#5B45FF]">{detailT.eyebrow}</p>
         <h1
-          className="font-display text-3xl sm:text-4xl font-extrabold text-[#11131A] tracking-tight"
+          className="font-display text-2xl sm:text-4xl font-extrabold text-[#11131A] tracking-tight"
           style={{ textWrap: 'balance' }}
         >
           {detailT.title}
         </h1>
-        <p className="text-base text-[#555C6E] leading-relaxed">{detailT.subtitle}</p>
+        <p className="text-sm sm:text-base text-[#555C6E] leading-relaxed">{detailT.subtitle}</p>
       </div>
 
       {/* Top Interactive Controls + KPI Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-7 bg-white border border-[#E2E5EC] rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="lg:col-span-7 bg-white border border-[#E2E5EC] rounded-2xl p-5 sm:p-8 space-y-6">
           <div>
             <label className="block text-xs font-semibold text-[#555C6E] mb-2">
               {t.simulator.projectLabel}
             </label>
-            <div className="flex flex-wrap gap-1.5 p-1 bg-[#F1F3F7] rounded-xl">
-              {PROJECT_KEYS.map((key) => (
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 p-1 bg-[#F1F3F7] rounded-xl">
+              {PROJECT_KEYS.map((key, idx) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => onProjectChange(key)}
-                  className={`flex-1 min-w-[96px] px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`${
+                    idx === PROJECT_KEYS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  } sm:flex-1 sm:min-w-[96px] min-h-[40px] px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     project === key
                       ? 'bg-white text-[#5B45FF] shadow-xs'
                       : 'text-[#555C6E] hover:text-[#11131A]'
@@ -250,19 +252,19 @@ export function SimulatorDetailPage({
         </div>
       </div>
 
-      {/* Full Month-by-Month Amortization Table */}
+      {/* Full Month-by-Month Amortization Table (Mobile Cards + Desktop Table) */}
       <div className="bg-white border border-[#E2E5EC] rounded-2xl overflow-hidden">
-        <div className="p-6 sm:p-8 border-b border-[#E2E5EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 sm:p-8 border-b border-[#E2E5EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#11131A]">{detailT.scheduleTitle}</h2>
-            <p className="text-sm text-[#555C6E] mt-1">{detailT.scheduleSubtitle}</p>
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#11131A]">{detailT.scheduleTitle}</h2>
+            <p className="text-xs sm:text-sm text-[#555C6E] mt-1">{detailT.scheduleSubtitle}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F1F3F7] rounded-lg">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1 p-1 bg-[#F1F3F7] rounded-xl w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setYearFilter('all')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+              className={`min-h-[38px] sm:min-h-[32px] px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors truncate cursor-pointer ${
                 yearFilter === 'all' ? 'bg-white text-[#11131A] shadow-xs' : 'text-[#555C6E]'
               }`}
             >
@@ -273,7 +275,7 @@ export function SimulatorDetailPage({
                 key={yr}
                 type="button"
                 onClick={() => setYearFilter(yr)}
-                className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors tabular-nums cursor-pointer ${
+                className={`min-h-[38px] sm:min-h-[32px] px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors tabular-nums cursor-pointer ${
                   yearFilter === yr ? 'bg-white text-[#5B45FF] shadow-xs' : 'text-[#555C6E]'
                 }`}
               >
@@ -283,7 +285,44 @@ export function SimulatorDetailPage({
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card List (Zero Horizontal Scroll) */}
+        <div className="md:hidden divide-y divide-[#E2E5EC] tabular-nums">
+          {visibleSchedule.map((row) => (
+            <div key={row.month} className="p-4 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold text-[#5B45FF]">
+                  {detailT.colMonth} {String(row.month).padStart(2, '0')}
+                </span>
+                <span className="font-display text-sm font-bold text-[#11131A]">
+                  {formatMoney(Math.round(row.monthlyPayment), market)}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <div className="text-[11px] text-[#555C6E]">{detailT.colPrincipal}</div>
+                  <div className="font-semibold text-[#0E8A5D]">
+                    {formatMoney(Math.round(row.principalPaid), market)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-[#555C6E]">{detailT.colInterest}</div>
+                  <div className="text-[#555C6E]">
+                    {formatMoney(Math.round(row.interestPaid), market)}
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-[11px] text-[#555C6E]">{detailT.colBalance}</div>
+                  <div className="font-semibold text-[#11131A]">
+                    {formatMoney(Math.round(row.closingBalance), market)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Full Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="bg-[#F8F9FB] border-b border-[#E2E5EC] text-xs font-semibold text-[#555C6E]">

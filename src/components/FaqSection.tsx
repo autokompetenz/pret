@@ -34,18 +34,18 @@ export function FaqSection({ t, detailLabel, onOpenDetail }: FaqSectionProps) {
           </button>
         </div>
 
-        <div className="divide-y divide-[#E2E5EC] border-t border-b border-[#E2E5EC] bg-white rounded-2xl px-6">
+        <div className="divide-y divide-[#E2E5EC] border-t border-b border-[#E2E5EC] bg-white rounded-2xl px-4 sm:px-6">
           {t.items.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div key={idx} className="py-5">
+              <div key={idx} className="py-4 sm:py-5">
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B45FF] rounded"
+                  className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B45FF] rounded"
                 >
-                  <span className="font-display text-base sm:text-lg font-bold text-[#11131A]">
+                  <span className="font-display text-sm sm:text-lg font-bold text-[#11131A]">
                     {item.question}
                   </span>
                   <ChevronDown
@@ -55,7 +55,7 @@ export function FaqSection({ t, detailLabel, onOpenDetail }: FaqSectionProps) {
                   />
                 </button>
                 {isOpen && (
-                  <p className="mt-3 text-sm sm:text-base text-[#555C6E] leading-relaxed pr-8">
+                  <p className="mt-2.5 text-sm sm:text-base text-[#555C6E] leading-relaxed pr-2 sm:pr-8">
                     {item.answer}
                   </p>
                 )}

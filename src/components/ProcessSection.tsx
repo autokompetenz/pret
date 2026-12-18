@@ -54,7 +54,7 @@ export function ProcessSection({ t, onStartSubscription, detailLabel, onOpenDeta
         </div>
 
         {/* Direct Subscription Callout Banner */}
-        <div className="bg-[#11131A] text-white rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-[#11131A] text-white rounded-2xl p-5 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1.5 max-w-xl">
             <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
               {t.bannerTitle}
@@ -64,7 +64,7 @@ export function ProcessSection({ t, onStartSubscription, detailLabel, onOpenDeta
           <button
             type="button"
             onClick={onStartSubscription}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#5B45FF] hover:bg-[#4934E6] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11131A] focus-visible:ring-[#5B45FF]"
+            className="w-full md:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#5B45FF] hover:bg-[#4934E6] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11131A] focus-visible:ring-[#5B45FF]"
           >
             <span>{t.bannerCta}</span>
             <ArrowRight className="w-4 h-4" />

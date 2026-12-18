@@ -23,12 +23,15 @@ export function Navbar({ t, activePage, onNavigate, onSimulateClick }: NavbarPro
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E2E5EC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
-          onClick={() => onNavigate('home')}
-          className="font-display text-xl font-extrabold tracking-tight text-[#11131A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B45FF] rounded"
+          onClick={() => {
+            setMobileOpen(false);
+            onNavigate('home');
+          }}
+          className="font-display text-xl font-extrabold tracking-tight text-[#11131A] whitespace-nowrap shrink-0 min-h-[44px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B45FF] rounded"
         >
           Veltia
         </button>
@@ -55,7 +58,7 @@ export function Navbar({ t, activePage, onNavigate, onSimulateClick }: NavbarPro
         </nav>
 
         {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onSimulateClick}
@@ -67,7 +70,7 @@ export function Navbar({ t, activePage, onNavigate, onSimulateClick }: NavbarPro
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#11131A] hover:bg-[#F1F3F7] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg text-[#11131A] hover:bg-[#F1F3F7] transition-colors cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={mobileOpen}
           >
@@ -77,7 +80,7 @@ export function Navbar({ t, activePage, onNavigate, onSimulateClick }: NavbarPro
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#E2E5EC] bg-white px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-[#E2E5EC] bg-white px-4 py-3 space-y-1 shadow-lg">
           {navItems.map((item) => (
             <button
               key={item.page}
@@ -86,23 +89,25 @@ export function Navbar({ t, activePage, onNavigate, onSimulateClick }: NavbarPro
                 setMobileOpen(false);
                 onNavigate(item.page);
               }}
-              className={`w-full text-left block py-2.5 px-3 text-base font-medium rounded-lg cursor-pointer ${
+              className={`w-full text-left flex items-center min-h-[44px] px-3.5 text-sm font-semibold rounded-xl cursor-pointer ${
                 activePage === item.page ? 'bg-[#F1F3F7] text-[#5B45FF]' : 'text-[#11131A] hover:bg-[#F8F9FB]'
               }`}
             >
               {item.label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onSimulateClick();
-            }}
-            className="w-full mt-2 py-3 px-4 text-sm font-semibold text-white bg-[#5B45FF] hover:bg-[#4934E6] rounded-lg cursor-pointer"
-          >
-            {t.primaryCta}
-          </button>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onSimulateClick();
+              }}
+              className="w-full min-h-[48px] px-4 text-sm font-semibold text-white bg-[#5B45FF] hover:bg-[#4934E6] rounded-xl cursor-pointer"
+            >
+              {t.primaryCta}
+            </button>
+          </div>
         </div>
       )}
     </header>

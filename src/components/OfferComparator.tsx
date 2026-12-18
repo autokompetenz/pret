@@ -76,7 +76,7 @@ export function OfferComparator({
           </div>
 
           {/* Inline quick adjusters synced with Hero Simulator */}
-          <div className="flex flex-wrap items-center gap-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl p-4 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-3 sm:gap-4 bg-[#F8F9FB] border border-[#E2E5EC] rounded-xl p-3.5 sm:p-4 w-full lg:w-auto shrink-0">
             <div>
               <label htmlFor="comp-amount" className="block text-xs font-medium text-[#555C6E] mb-1">
                 {t.simulator.amountLabel}
@@ -85,7 +85,7 @@ export function OfferComparator({
                 id="comp-amount"
                 value={amount}
                 onChange={(e) => onAmountChange(Number(e.target.value))}
-                className="bg-white border border-[#E2E5EC] rounded-lg px-3 py-1.5 text-sm font-semibold text-[#11131A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#5B45FF]"
+                className="w-full min-h-[42px] bg-white border border-[#E2E5EC] rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-semibold text-[#11131A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#5B45FF]"
               >
                 {Array.from(
                   new Set([
@@ -110,7 +110,7 @@ export function OfferComparator({
                 id="comp-duration"
                 value={duration}
                 onChange={(e) => onDurationChange(Number(e.target.value))}
-                className="bg-white border border-[#E2E5EC] rounded-lg px-3 py-1.5 text-sm font-semibold text-[#11131A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#5B45FF]"
+                className="w-full min-h-[42px] bg-white border border-[#E2E5EC] rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-semibold text-[#11131A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#5B45FF]"
               >
                 {market.presetDurations.map((m) => (
                   <option key={m} value={m}>
@@ -123,10 +123,10 @@ export function OfferComparator({
         </div>
 
         {/* Sort & Filter Segmented Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E2E5EC]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#555C6E] mr-1">{t.comparator.sortLabel} :</span>
-            <div className="inline-flex items-center gap-1 p-1 bg-[#F1F3F7] rounded-lg">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 pb-6 mb-6 border-b border-[#E2E5EC]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span className="text-xs font-medium text-[#555C6E]">{t.comparator.sortLabel} :</span>
+            <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 bg-[#F1F3F7] rounded-xl w-full sm:w-auto">
               {(
                 [
                   ['best_rate', t.comparator.sortBestRate],
@@ -138,7 +138,7 @@ export function OfferComparator({
                   key={key}
                   type="button"
                   onClick={() => setSortBy(key)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-[32px] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors truncate cursor-pointer ${
                     sortBy === key
                       ? 'bg-white text-[#11131A] shadow-xs'
                       : 'text-[#555C6E] hover:text-[#11131A]'
@@ -150,8 +150,8 @@ export function OfferComparator({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 p-1 bg-[#F1F3F7] rounded-lg">
+          <div className="flex items-center">
+            <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 bg-[#F1F3F7] rounded-xl w-full sm:w-auto">
               {(
                 [
                   ['all', t.comparator.filterAll],
@@ -163,7 +163,7 @@ export function OfferComparator({
                   key={key}
                   type="button"
                   onClick={() => setFilterBy(key)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-[32px] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors truncate cursor-pointer ${
                     filterBy === key
                       ? 'bg-white text-[#5B45FF] shadow-xs'
                       : 'text-[#555C6E] hover:text-[#11131A]'
@@ -204,13 +204,13 @@ export function OfferComparator({
             return (
               <div
                 key={offer.id}
-                className={`rounded-xl border transition-colors duration-150 ${
+                className={`rounded-2xl sm:rounded-xl border transition-colors duration-150 ${
                   isTop
                     ? 'border-[#5B45FF]/40 bg-[#F8F9FB]'
                     : 'border-[#E2E5EC] bg-white hover:border-[#C5CAD6]'
                 }`}
               >
-                <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:items-center">
+                <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:items-center">
                   {/* Offer Identity */}
                   <div className="lg:col-span-4 space-y-1">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -218,7 +218,7 @@ export function OfferComparator({
                         {offer.lenderName} — {offer.offerName}
                       </span>
                     </div>
-                    <div className="text-xs text-[#555C6E] flex flex-wrap items-center gap-x-2">
+                    <div className="text-xs text-[#555C6E] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>{offer.regulatoryTag}</span>
                       {offer.highlightNote && (
                         <>
@@ -236,7 +236,7 @@ export function OfferComparator({
                   </div>
 
                   {/* Mobile Compact Metrics Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:hidden pt-2 pb-1 border-t border-[#E2E5EC]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:hidden pt-3 pb-1 border-t border-[#E2E5EC]">
                     <div>
                       <div className="text-[11px] text-[#555C6E]">{t.comparator.colApr}</div>
                       <div className="font-mono text-base font-bold text-[#5B45FF] tabular-nums">
@@ -292,20 +292,21 @@ export function OfferComparator({
                   </div>
 
                   {/* Action CTA */}
-                  <div className="lg:col-span-2 flex items-center justify-between lg:justify-end gap-2">
+                  <div className="lg:col-span-2 flex items-center justify-between lg:justify-end gap-2 pt-1 lg:pt-0">
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : offer.id)}
-                      className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-[#555C6E] hover:text-[#11131A] cursor-pointer"
+                      className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-2.5 py-2 text-xs font-medium text-[#555C6E] hover:text-[#11131A] rounded-lg hover:bg-[#F1F3F7] cursor-pointer"
                       aria-expanded={isExpanded}
+                      aria-label="Toggle offer details"
                     >
-                      <span>{isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}</span>
+                      {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
 
                     <button
                       type="button"
                       onClick={() => onSubscribeOffer(offer)}
-                      className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#5B45FF] ${
+                      className={`flex-1 lg:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-xl lg:rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#5B45FF] ${
                         isTop
                           ? 'bg-[#5B45FF] hover:bg-[#4934E6] text-white'
                           : 'bg-[#11131A] hover:bg-[#252A38] text-white'

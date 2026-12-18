@@ -49,7 +49,7 @@ export function ProjectShowcase({ t, onSelectProject, detailLabel, onOpenDetail 
           {t.cards.map((card, index) => {
             const colSpanClass =
               index === 0 ? 'lg:col-span-7' : index === 1 ? 'lg:col-span-5' : 'lg:col-span-12';
-            const heightClass = index === 2 ? 'min-h-[300px] lg:min-h-[320px]' : 'min-h-[340px] lg:min-h-[380px]';
+            const heightClass = index === 2 ? 'min-h-[290px] sm:min-h-[300px] lg:min-h-[320px]' : 'min-h-[300px] sm:min-h-[340px] lg:min-h-[380px]';
             const src = IMAGE_MAP[card.imageType];
             const hasFailed = failedImages[card.imageType];
 
@@ -73,21 +73,21 @@ export function ProjectShowcase({ t, onSelectProject, detailLabel, onOpenDetail 
                 )}
 
                 {/* Measured contrast scrim >= 4.5:1 */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/15" />
 
-                <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <div className="max-w-xl space-y-2">
+                <div className="relative z-10 p-5 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                  <div className="max-w-xl space-y-1.5 sm:space-y-2">
                     <p className="text-xs font-semibold text-[#B4A9FF]">{card.rateHint}</p>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    <h3 className="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-slate-200 leading-relaxed">{card.description}</p>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{card.description}</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => onSelectProject(card.project)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-[#11131A] hover:bg-[#F1F3F7] text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-end cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="w-full md:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-[#11131A] hover:bg-[#F1F3F7] text-sm font-semibold rounded-xl sm:rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <span>{card.cta}</span>
                     <ArrowUpRight className="w-4 h-4" />

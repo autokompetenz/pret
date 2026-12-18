@@ -29,11 +29,11 @@ export function Footer({ t, detailNav, locale, onLocaleChange, onNavigate }: Foo
         </div>
 
         {/* Detail Pages Mirror Links */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium">
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="text-[#11131A] hover:text-[#5B45FF] font-semibold cursor-pointer"
+            className="text-left text-[#11131A] hover:text-[#5B45FF] font-semibold min-h-[36px] flex items-center cursor-pointer"
           >
             Veltia
           </button>
@@ -42,7 +42,7 @@ export function Footer({ t, detailNav, locale, onLocaleChange, onNavigate }: Foo
               key={page}
               type="button"
               onClick={() => onNavigate(page)}
-              className="hover:text-[#11131A] hover:underline underline-offset-4 cursor-pointer"
+              className="text-left hover:text-[#11131A] hover:underline underline-offset-4 min-h-[36px] flex items-center cursor-pointer"
             >
               {detailNav[page]}
             </button>
@@ -56,26 +56,28 @@ export function Footer({ t, detailNav, locale, onLocaleChange, onNavigate }: Foo
             <p className="text-xs text-[#555C6E]">{t.footer.regulatoryNote}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#555C6E] mr-2">{t.footer.marketSwitchTitle} :</span>
-            {LOCALE_ORDER.map((code) => {
-              const cfg = MARKET_CONFIGS[code];
-              const active = code === locale;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => onLocaleChange(code)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
-                    active
-                      ? 'border-[#5B45FF] bg-[#5B45FF]/10 text-[#4934E6]'
-                      : 'border-[#E2E5EC] text-[#555C6E] hover:text-[#11131A] hover:border-[#C5CAD6]'
-                  }`}
-                >
-                  {cfg.languageLabel} ({cfg.countryLabel})
-                </button>
-              );
-            })}
+          <div className="space-y-2 md:space-y-0 md:flex md:flex-wrap md:items-center md:gap-2">
+            <span className="block md:inline text-xs font-medium text-[#555C6E] md:mr-2">{t.footer.marketSwitchTitle} :</span>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+              {LOCALE_ORDER.map((code) => {
+                const cfg = MARKET_CONFIGS[code];
+                const active = code === locale;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => onLocaleChange(code)}
+                    className={`min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#5B45FF] bg-[#5B45FF]/10 text-[#4934E6]'
+                        : 'border-[#E2E5EC] text-[#555C6E] hover:text-[#11131A] hover:border-[#C5CAD6]'
+                    }`}
+                  >
+                    {cfg.languageLabel} ({cfg.countryLabel})
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
