@@ -1,0 +1,6 @@
+{
+  "name": "Veltia Credit — Comparateur & Souscription en ligne",
+  "description": "Comparez les meilleures offres de crédit personnel, simulez votre mensualité et souscrivez directement en ligne en quelques clics. Suisse (FR/DE), Espagne et Serbie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
